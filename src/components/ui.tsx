@@ -135,7 +135,7 @@ export function BudgetRow({ spent, budget = 22000, saved }: { spent: number; bud
 
 /* ---------- folder tabs ---------- */
 export type Tab = "Travel" | "Stay" | "Visit";
-const TAB_TO: Record<Tab, ScreenId> = { Travel: "09", Stay: "07", Visit: "10" };
+const TAB_TO: Record<Tab, ScreenId> = { Travel: "06", Stay: "07", Visit: "10" };
 export function FolderTabs({ active, day, nav = true, onTab }: { active: Tab; day: string; nav?: boolean; onTab?: (t: Tab) => void }) {
   const { go } = useNav();
   return (
@@ -189,9 +189,9 @@ export function ChatDock({
           <Icon n="chevron-right" s={16} c="#fff" />
         </button>
       )}
-      <div className="relative flex items-center">
+      <div className="relative flex items-center min-w-0">
         {working && <div className="ai-glow" />}
-        <div className="relative flex flex-1 items-center gap-[10px] h-12 rounded-full border border-[#e6e6e6] bg-white pl-4 pr-[6px] shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
+        <div className="relative flex flex-1 min-w-0 items-center gap-[10px] h-12 rounded-full border border-[#e6e6e6] bg-white pl-4 pr-[6px] shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
           <Icon n="sparkle" s={20} c="#7c5cff" />
           <span className="flex-1 min-w-0 text-[14px] leading-5 text-ink2 one">{placeholder}</span>
           <button onClick={onMic ?? (() => go("03"))} aria-label="Speak your plan" className="size-9 rounded-full grid place-items-center shrink-0" style={{ background: "linear-gradient(90deg,#ff7a45,#f4517f)" }}>
