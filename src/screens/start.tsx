@@ -192,7 +192,7 @@ export function S02() {
           <button onClick={() => go("04")} className="self-start text-[14px] leading-5 font-semibold text-link">Plan this trip ›</button>
         </SuggestionCard>
       }
-      tabs={<FolderTabs active="Travel" day="No dates yet" nav={false} onTab={() => toast("Tabs fill in once there's a plan")} />}
+      tabs={<FolderTabs active="Travel" day="No dates yet" />}
       dock={<ChatDock placeholder="Type or speak your plan…" />}
     >
       <div className="px-4 pt-3 flex flex-col gap-3">
@@ -255,7 +255,7 @@ export function S02b() {
           </div>
         </SuggestionCard>
       }
-      tabs={<FolderTabs active="Travel" day="This weekend" nav={false} onTab={() => {}} />}
+      tabs={<FolderTabs active="Travel" day="This weekend" />}
       dock={<ChatDock placeholder="Swipe, or say “somewhere with snow”" />}
       bodyPad={100}
     >
@@ -337,7 +337,7 @@ export function S03() {
           <span className="text-[14px] leading-5 font-semibold text-link">Plan this trip ›</span>
         </SuggestionCard>
       }
-      tabs={<FolderTabs active="Travel" day="No dates yet" nav={false} onTab={() => {}} />}
+      tabs={<FolderTabs active="Travel" day="No dates yet" />}
       dock={null}
       bodyPad={210}
     >

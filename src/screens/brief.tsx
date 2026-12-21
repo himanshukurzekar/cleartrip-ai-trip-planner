@@ -36,7 +36,7 @@ export function S04() {
           <p>Reading your brief: 6 days, ₹{Math.round(state.budget / 1000)}K, Guwahati → Delhi → {place}</p>
         </SuggestionCard>
       }
-      tabs={<FolderTabs active="Travel" day="Day 1–6 · 9–14 Jan" nav={false} onTab={() => {}} />}
+      tabs={<FolderTabs active="Travel" day="Day 1–6 · 9–14 Jan" />}
       dock={<ChatDock working placeholder="Matching 9–14 Jan to 3 nights Delhi, 2 nights Mandi…" />}
     >
       <div className="pt-3 flex flex-col gap-3">
@@ -315,7 +315,7 @@ export function S05() {
           </div>
         </SuggestionCard>
       }
-      tabs={<FolderTabs active="Travel" day="Day 1 · Fri 9 Jan" nav={false} onTab={() => {}} />}
+      tabs={<FolderTabs active="Travel" day="Day 1 · Fri 9 Jan" />}
       dock={<ChatDock working={done < 4} placeholder={placeholder} />}
     >
       <div className="px-4 pt-3 flex flex-col gap-3">
