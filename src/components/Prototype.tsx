@@ -1,8 +1,8 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { NavCtx, ORDER, initialState, type AppState, type ScreenId, type Transition } from "@/lib/nav";
-import { CONTENT, HEUR } from "@/lib/content";
+import { CONTENT, HEUR, type Rect } from "@/lib/content";
 import { S01, S01b, S02, S02b, S03 } from "@/screens/start";
 import { S04, S04b, S04c, S05 } from "@/screens/brief";
 import { S06, S06b, S07, S08, S09, S10, S11 } from "@/screens/plan";
@@ -324,17 +324,8 @@ export default function Prototype() {
           </motion.div>
         </AnimatePresence>
         <AnimatePresence>{Sh && <Sh.C key={screen + run} onClose={closeSheet} />}</AnimatePresence>
-        {/* tip target */}
-        {tipsOn && c.target && !scrolled && (
-          <motion.span
-            key={"t" + screen}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="absolute z-50 pointer-events-none pulse-ring border-2 border-brand"
-            style={{ left: c.target.x - 3, top: c.target.y - 3, width: c.target.w + 6, height: c.target.h + 6, borderRadius: (c.target.r ?? 8) + 3 }}
-          />
-        )}
+        {/* tip target: hugs the real control and follows it */}
+        {tipsOn && c.target && <TipRing key={"t" + screen + run} pick={c.pick} fallback={c.target} host={screenRef} />}
         {/* toast */}
         <AnimatePresence>
           {state.snack && (
@@ -517,5 +508,53 @@ export default function Prototype() {
         </div>
       </main>
     </NavCtx.Provider>
+  );
+}
+
+/** Finds the control a tip points at inside the phone and keeps a blinking ring on it. */
+function TipRing({ pick, fallback, host }: { pick?: string; fallback: Rect; host: RefObject<HTMLDivElement | null> }) {
+  const [r, setR] = useState<Rect | null>(pick ? null : fallback);
+  useEffect(() => {
+    if (!pick) return;
+    let raf = 0;
+    const find = (root: HTMLElement): HTMLElement | null => {
+      const dialogs = root.querySelectorAll<HTMLElement>("[role=dialog]");
+      const scope = dialogs.length ? dialogs[dialogs.length - 1] : root;
+      if (pick.startsWith("css:")) {
+        const [sel, txt] = pick.slice(4).split("|");
+        const all = [...scope.querySelectorAll<HTMLElement>(sel)];
+        return all.find((e) => !txt || (e.textContent ?? "").trim().startsWith(txt)) ?? null;
+      }
+      const all = [...scope.querySelectorAll<HTMLElement>("button,[role=button],[role=radio],[role=switch],label,a")];
+      const t = (e: HTMLElement) => (e.textContent ?? "").trim();
+      return all.find((e) => t(e) === pick) ?? all.find((e) => t(e).startsWith(pick)) ?? all.find((e) => t(e).includes(pick)) ?? null;
+    };
+    const tick = () => {
+      const root = host.current;
+      if (root) {
+        const el = find(root);
+        if (el) {
+          const R = root.getBoundingClientRect();
+          const k = R.width / root.offsetWidth || 1;
+          const q = el.getBoundingClientRect();
+          const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 8;
+          const next = { x: (q.left - R.left) / k, y: (q.top - R.top) / k, w: q.width / k, h: q.height / k, r: Math.min(rad, q.height / k / 2) };
+          setR((p) => (p && Math.abs(p.x - next.x) < 0.5 && Math.abs(p.y - next.y) < 0.5 && Math.abs(p.w - next.w) < 0.5 && Math.abs(p.h - next.h) < 0.5 ? p : next));
+        } else setR(null);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [pick, host]);
+  if (!r || r.w < 2 || r.y > 800 || r.y + r.h < 0) return null;
+  return (
+    <motion.span
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.5 }}
+      className="absolute z-50 pointer-events-none tip-blink border-2 border-brand"
+      style={{ left: r.x - 3, top: r.y - 3, width: r.w + 6, height: r.h + 6, borderRadius: (r.r ?? 8) + 3 }}
+    />
   );
 }
