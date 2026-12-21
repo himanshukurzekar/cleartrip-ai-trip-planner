@@ -146,6 +146,20 @@ a:focus-visible,
   }
 }
 
+.tip-blink {
+  animation: tipblink 1.2s ease-in-out infinite;
+}
+@keyframes tipblink {
+  0%, 100% {
+    border-color: rgba(255, 79, 23, 1);
+    box-shadow: 0 0 0 0 rgba(255, 79, 23, 0.5), inset 0 0 0 999px rgba(255, 79, 23, 0.08);
+  }
+  50% {
+    border-color: rgba(255, 79, 23, 0.15);
+    box-shadow: 0 0 0 8px rgba(255, 79, 23, 0), inset 0 0 0 999px rgba(255, 79, 23, 0);
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
