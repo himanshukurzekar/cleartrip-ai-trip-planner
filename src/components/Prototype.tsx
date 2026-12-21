@@ -169,6 +169,7 @@ export default function Prototype() {
   const [scrolled, setScrolled] = useState(false);
   const [needsPerm, setNeedsPerm] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [hint, setHint] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const screenNow = useRef<ScreenId>("01");
   const screenRef = useRef<HTMLDivElement>(null);
@@ -387,7 +388,7 @@ export default function Prototype() {
             </div>
             <div className="mt-2 flex flex-wrap gap-[6px]">
               {c.notes[openNote].h.map((h) => (
-                <span key={h} className="rounded-full bg-[#eef2fd] px-2 py-[3px] text-[11px] font-semibold text-royal">
+                <span key={h} className={`rounded-full px-2 py-[3px] text-[11px] font-semibold ${h[0] === "A" ? "bg-[#eef2fd] text-royal" : "bg-[#fff1eb] text-[#c2380a]"}`}>
                   {h} · {HEUR[h]}
                 </span>
               ))}
@@ -410,15 +411,38 @@ export default function Prototype() {
 
   const tools = (
     <div className="flex items-center gap-1 rounded-[16px] bg-white p-1 shadow-[0_6px_20px_rgba(0,0,0,.08)] border border-[#f0f0f0] max-[899px]:shadow-none max-[899px]:p-0 max-[899px]:border-0">
+      <div className="relative" onMouseEnter={() => setHint(true)} onMouseLeave={() => setHint(false)} onFocus={() => setHint(true)} onBlur={() => setHint(false)}>
       <ToolBtn on={notesOn} onClick={() => { setNotesOn((v) => !v); setOpenNote(null); }} icon={<span className={`size-[18px] rounded-full grid place-items-center text-[10px] font-bold ${notesOn ? "bg-white text-brand" : "bg-royal text-white"}`}>{c.notes.length}</span>}>
-        Notes explanation
-      </ToolBtn>
+          Notes explanation
+        </ToolBtn>
+        <div role="tooltip" className={`pointer-events-none absolute left-1/2 top-[calc(100%+10px)] z-50 w-[250px] -translate-x-1/2 rounded-[12px] bg-ink px-3 py-[10px] text-[12px] leading-[17px] text-white shadow-lg transition-opacity duration-200 max-[899px]:hidden ${hint ? "opacity-100" : "opacity-0"}`}>
+          <span className="absolute -top-[5px] left-1/2 size-[10px] -translate-x-1/2 rotate-45 bg-ink" />
+          <p>
+            <b className="text-[#9db4ff]">Ax</b> · agentic AI heuristic
+          </p>
+          <p className="mt-[2px]">
+            <b className="text-[#ffb08a]">Hx</b> · UX heuristic (Nielsen)
+          </p>
+        </div>
+      </div>
       <ToolBtn on={!tipsOn} onClick={() => setTipsOn((v) => !v)} icon={<span className="text-[15px]">💡</span>}>
         {tipsOn ? "Hide tips" : "Show tips"}
       </ToolBtn>
       <ToolBtn onClick={restart} icon={<span className="text-[15px]">↺</span>}>
         Restart
       </ToolBtn>
+      <span className="mx-1 h-6 w-px bg-[#e6e6e6]" aria-hidden />
+      <a href="https://himanshukurzekar.framer.website/" target="_blank" rel="noopener noreferrer" title="My portfolio" aria-label="Himanshu Kurzekar's portfolio (opens in a new tab)" className="grid size-[38px] place-items-center rounded-[12px] text-[#555] hover:bg-[#f2f2f2] max-[899px]:size-8">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+        </svg>
+      </a>
+      <a href="https://github.com/himanshukurzekar/cleartrip-ai-trip-planner" target="_blank" rel="noopener noreferrer" title="Code on GitHub" aria-label="Source code on GitHub (opens in a new tab)" className="grid size-[38px] place-items-center rounded-[12px] text-[#1a1a1a] hover:bg-[#f2f2f2] max-[899px]:size-8">
+        <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
     </div>
   );
 
