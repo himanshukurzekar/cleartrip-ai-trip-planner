@@ -18,6 +18,8 @@ export type Content = {
   ai: string;
   tip: string;
   target?: Rect;
+  /** What the tip ring hugs: visible text of the control, or "css:<selector>" (optionally "|text" to filter). */
+  pick?: string;
   notes: Note[];
 };
 
@@ -28,6 +30,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I'm scrolling Cleartrip on my lunch break. Planning a whole trip here feels like a weekend of tabs.",
     ai: "I'm teaching one gesture, once: shake anywhere and I wake up with what you were looking at.",
     tip: "Wait 5 seconds, tap the phone, or use Simulate shake.",
+    pick: 'css:[aria-label="Open the trip planner"]',
     target: { x: 110, y: 290, w: 140, h: 140, r: 70 },
     notes: [
       { x: 180, y: 164, t: "A gesture, taught in context", h: ["H10", "H7"], w: "Shaking is a hidden shortcut, so it's taught once, over the home screen the user already knows." },
@@ -40,6 +43,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I was comparing hotels in Mandi and shook my phone. I don't want to type it all again.",
     ai: "I read what's on screen: Mandi, 26–28 Dec. I offer to build the whole trip around it, or just help with hotels.",
     tip: "Tap “Plan the full trip”.",
+    pick: 'Plan the full trip',
     target: { x: 31, y: 603, w: 113, h: 32, r: 16 },
     notes: [
       { x: 348, y: 496, t: "Starts from what you were doing", h: ["H6", "A10"], w: "The greeting quotes the search the user just made, so nothing has to be re-typed." },
@@ -52,6 +56,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I opened the planner but I haven't decided anything yet. A blank chat box would make me freeze.",
     ai: "I never start empty. I suggest Mandi because you loved Shillong, and say exactly why.",
     tip: "Tap “Plan this trip ›”, “Surprise me”, or the mic.",
+    pick: 'Plan this trip',
     target: { x: 46, y: 252, w: 100, h: 20, r: 6 },
     notes: [
       { x: 320, y: 110, t: "Says where the idea came from", h: ["A10"], w: "“From your last trip” makes the personalisation visible, so it reads as memory, not tracking." },
@@ -64,6 +69,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I have a budget and a free weekend, but no idea where to go.",
     ai: "I found 26 trips from Guwahati this weekend. Every price is all-in, so you can compare at a glance.",
     tip: "Swipe the cards, change the budget chip, then “Plan this”.",
+    pick: 'Plan this',
     target: { x: 223, y: 535, w: 74, h: 32, r: 8 },
     notes: [
       { x: 348, y: 220, t: "Budget chips, no typing", h: ["H6"], w: "₹10K, ₹15K, ₹20K or Any. One tap re-scopes the list." },
@@ -77,6 +83,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I just said my whole plan out loud while walking. I hope it got the place right.",
     ai: "I heard “Mundi”. I'm not sure, so I underline it and ask you to tap the right place.",
     tip: "Tap “Mandi, HP” to fix the word.",
+    pick: 'Mandi, HP',
     target: { x: 28, y: 540, w: 83, h: 33, r: 17 },
     notes: [
       { x: 348, y: 380, t: "Live transcript", h: ["H1"], w: "Words appear as they're heard, so the user can see the AI is following." },
@@ -89,6 +96,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Did it understand me? I don't want to answer a form of ten questions.",
     ai: "I show what I assumed as chips you can edit, and ask only the one question that changes the plan.",
     tip: "Tap “Overnight Volvo”, or a chip to edit the brief.",
+    pick: 'Overnight Volvo',
     target: { x: 31, y: 553, w: 298, h: 81, r: 12 },
     notes: [
       { x: 348, y: 404, t: "Assumptions you can see", h: ["A1", "H6"], w: "Dates, travellers, budget, origin, split and interests sit in one scroll row. Tap any to change it." },
@@ -101,6 +109,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "₹22K feels tight. What do I actually lose if I spend less?",
     ai: "As you drag, I tell you in plain words what that budget buys. Your preferences are saved and editable.",
     tip: "Drag the budget slider, then “Update my plan”.",
+    pick: 'css:input[type=range]',
     target: { x: 16, y: 270, w: 328, h: 34, r: 14 },
     notes: [
       { x: 300, y: 240, t: "Shows what money buys", h: ["H1", "H5"], w: "The line under the slider updates live, so the budget means something concrete." },
@@ -113,6 +122,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Before it runs off and books things, I want to know what it's going to do.",
     ai: "I list the 4 steps I'll take and the rule for each. Nothing is booked or goes over ₹22K without you.",
     tip: "Pick how much I should do, then “Start planning”.",
+    pick: 'Start planning',
     target: { x: 138, y: 738, w: 206, h: 40, r: 8 },
     notes: [
       { x: 348, y: 280, t: "What I'll do, before I do it", h: ["A1"], w: "Four steps, each with its rule: land before 4 PM, under ₹2,500 a night, in by breakfast." },
@@ -136,6 +146,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Why this flight? I always end up comparing ten tabs myself.",
     ai: "I picked a morning flight like your last 3 trips, with the reason right on the card, and the runner-ups below.",
     tip: "Tap the “Why this” line, the Stay tab, or the Bus chip.",
+    pick: 'Why this:',
     target: { x: 31, y: 570, w: 298, h: 52, r: 10 },
     notes: [
       { x: 348, y: 182, t: "Budget always visible", h: ["A9", "H1"], w: "Spent, left and saved sit in the banner on every planning screen. The bar changes colour as it fills." },
@@ -149,6 +160,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Okay, convince me. And what else was there?",
     ai: "I explain in your terms, show the rules I met, how fresh the price is, and let you swap to a runner-up.",
     tip: "Tap Swap on a runner-up, or 👍 / 👎.",
+    pick: 'Swap',
     target: { x: 272, y: 334, w: 59, h: 32, r: 8 },
     notes: [
       { x: 348, y: 388, t: "Reasoning in your words", h: ["A2"], w: "“You leave home at 8 AM, not 3:30 AM.” Not a score, a reason." },
@@ -174,6 +186,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I like the plan but this hotel is pricey. Will changing it break everything else?",
     ai: "I show 3 options that keep your must-haves, only the price difference, and exactly what else moves.",
     tip: "Pick a hotel, then “Swap · save ₹1,080”.",
+    pick: 'Swap · save',
     target: { x: 16, y: 740, w: 328, h: 40, r: 8 },
     notes: [
       { x: 348, y: 290, t: "Keeps your must-haves", h: ["A4", "H6"], w: "Near metro, under ₹2,500, free cancellation stay locked across every option." },
@@ -186,6 +199,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I swapped the hotel. Did it actually save money, and can I undo it?",
     ai: "A snackbar confirms the swap with Undo for 6 seconds, and I add the overnight bus with its knock-on.",
     tip: "Try Undo, or tap the Visit tab.",
+    pick: 'Undo',
     target: { x: 283, y: 412, w: 54, h: 26, r: 8 },
     notes: [
       { x: 270, y: 404, t: "Undo, not a confirm dialog", h: ["H3"], w: "The swap happens instantly and can be undone for 6 seconds." },
@@ -209,6 +223,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I'm ₹3,387 over. Please don't just say “no results”.",
     ai: "Nothing is booked yet. I offer 3 ways to make it fit and you choose what to give up.",
     tip: "Tick the fixes you want, then Apply.",
+    pick: 'Apply',
     target: { x: 16, y: 745, w: 328, h: 40, r: 8 },
     notes: [
       { x: 348, y: 150, t: "Nothing is booked yet", h: ["A9", "H5"], w: "Said first, so going over budget isn't scary." },
@@ -221,6 +236,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Show me the whole thing in one place before I pay for anything.",
     ai: "Day by day, with Locked, Ready and Suggestion tags. The total counts down to show what the fixes saved.",
     tip: "Press and hold the IndiGo card, or tap ⋮ or “Review & book”.",
+    pick: 'css:.select-none|IndiGo',
     target: { x: 16, y: 344, w: 328, h: 66, r: 12 },
     notes: [
       { x: 348, y: 120, t: "The money card", h: ["A9", "A11"], w: "Total, budget bar and every saving in one place. The shine marks it as AI-made." },
@@ -234,6 +250,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "I love this flight. I don't want the AI touching it when it re-plans.",
     ai: "Lock it and I won't change it. Re-plan everything else, and removing something has a 6-second undo.",
     tip: "Toggle the lock, or tap “Re-plan everything unlocked”.",
+    pick: 'css:[role=switch]',
     target: { x: 296, y: 401, w: 36, h: 20, r: 10 },
     notes: [
       { x: 348, y: 300, t: "The card lifts", h: ["H1"], w: "The pressed card rises above the sheet so you know what you're acting on." },
@@ -247,6 +264,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "My friends will have opinions. I don't want to collect them in 40 WhatsApp messages.",
     ai: "I make a WhatsApp link where friends vote per item, no login, then summarise the votes with a fix.",
     tip: "Tap Apply on the vote summary, or More.",
+    pick: 'Apply',
     target: { x: 274, y: 698, w: 58, h: 32, r: 8 },
     notes: [
       { x: 348, y: 410, t: "A preview people recognise", h: ["H2"], w: "A WhatsApp rich link card with route, dates and the all-in price." },
@@ -259,6 +277,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "This is getting complicated. Can I just talk to a person?",
     ai: "Yes. A person, not the AI, with your brief, plan and locks attached, so you don't repeat anything.",
     tip: "Tap Share for votes, or one of the expert buttons.",
+    pick: 'Share for votes',
     target: { x: 28, y: 413, w: 200, h: 40, r: 8 },
     notes: [
       { x: 348, y: 620, t: "A human exit", h: ["A12", "H10"], w: "Always available from the ⋮ menu." },
@@ -271,6 +290,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "This is real money now. What exactly am I paying for, and can I cancel?",
     ai: "Every item with its cancellation terms, the non-refundable one flagged, and a choice of how much to book now.",
     tip: "Choose how to book, then tap Pay.",
+    pick: 'Pay',
     target: { x: 172, y: 734, w: 172, h: 44, r: 8 },
     notes: [
       { x: 348, y: 115, t: "Intent preview, before money moves", h: ["A1"], w: "Exactly what will be booked, item by item." },
@@ -284,6 +304,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Wait, the price just went up? Did I already pay?",
     ai: "IndiGo raised the fare a moment ago. Nothing has been charged, and here are 3 calm ways forward.",
     tip: "Pick an option, then Continue.",
+    pick: 'Continue',
     target: { x: 16, y: 740, w: 328, h: 40, r: 8 },
     notes: [
       { x: 348, y: 330, t: "Calm, not scary", h: ["A6"], w: "A bottom sheet, not an error dialog. It says who changed the price and when." },
@@ -296,6 +317,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "Is everything booked? What happens with the one that failed?",
     ai: "Money first: charged, not charged, saved. One stay failed, so I have replacements ready, plus 3 ways to save more.",
     tip: "Tap D5 or “Open D5 ›”, or Apply a saving.",
+    pick: 'D5',
     target: { x: 16, y: 809, w: 328, h: 52, r: 12 },
     notes: [
       { x: 348, y: 200, t: "Money first", h: ["A8", "A9"], w: "Charged ₹14,465, not charged ₹2,200, saved ₹1,225, before any item list." },
@@ -308,6 +330,7 @@ export const CONTENT: Record<ScreenId, Content> = {
     user: "My Mandi hostel failed. I need a bed for 13 Jan, today.",
     ai: "Same area, same dates, under ₹2,300: two replacements ready to book, or I retry the original.",
     tip: "Pick a replacement, then “Book replacement”.",
+    pick: 'Book replacement',
     target: { x: 149, y: 739, w: 195, h: 40, r: 8 },
     notes: [
       { x: 180, y: 350, t: "A pace bar for the day", h: ["H1"], w: "Green means a relaxed day, so the replacement doesn't need to change anything else." },
