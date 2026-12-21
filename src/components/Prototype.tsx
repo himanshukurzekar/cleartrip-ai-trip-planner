@@ -142,15 +142,16 @@ function Speech({ who, text, color }: { who: "user" | "ai"; text: string; color:
   );
 }
 function ShakeIcon() {
-  const [t, setT] = useState(false);
   const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const i = setInterval(() => setT((v) => !v), 180);
-    return () => clearInterval(i);
-  }, [reduce]);
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={t ? "/img/phone-right.png" : "/img/phone-left.png"} alt="" className="size-[110px]" />;
+  return (
+    <motion.img
+      src="/img/phone-right.png"
+      alt=""
+      className="size-[110px]"
+      animate={reduce ? undefined : { rotate: [-7, 7, -7] }}
+      transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
+    />
+  );
 }
 
 /* ---------- main ---------- */
@@ -429,7 +430,6 @@ export default function Prototype() {
         <div className="h-full rounded-[28px] bg-[#fafafa] shadow-[0_30px_80px_rgba(0,0,0,.18)] flex flex-col overflow-hidden max-[899px]:rounded-none max-[899px]:bg-white">
           <header className="flex items-center gap-4 px-[clamp(16px,2.4vw,44px)] pt-[clamp(12px,1.8vh,26px)] pb-2 max-[899px]:px-3 max-[899px]:py-2 max-[899px]:gap-2">
             <div className="flex-1 min-w-0 max-[899px]:hidden">
-              <p className="text-[13px] text-ink2">Cleartrip AI Trip Planner · Razorpay × IIT Guwahati</p>
               <AnimatePresence mode="wait">
                 <motion.h1 key={screen} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-[clamp(18px,1.6vw,26px)] font-bold tracking-[-0.01em] truncate">
                   {c.name}
@@ -452,7 +452,7 @@ export default function Prototype() {
               <Speech who="user" text={c.user} color="#7b56b1" />
             </section>
             {/* phone */}
-            <section ref={stageRef} className="relative min-w-[300px] min-h-0 flex flex-col items-center justify-center max-[899px]:min-w-0 max-[899px]:justify-start overflow-hidden" aria-label="Prototype">
+            <section ref={stageRef} className="relative min-w-[300px] min-h-0 flex flex-col items-center justify-center max-[899px]:min-w-0 max-[899px]:justify-start max-[899px]:overflow-hidden z-20" aria-label="Prototype">
               <div style={{ width: (mobile ? 360 : 384) * scale, height: (mobile ? 800 : 824) * scale }} className="relative shrink-0">
                 <div
                   className="absolute left-0 top-0 origin-top-left rounded-[46px] bg-[#111] p-3 shadow-[0_24px_60px_rgba(0,0,0,.35)] max-[899px]:p-0 max-[899px]:bg-transparent max-[899px]:shadow-none"
@@ -483,7 +483,6 @@ export default function Prototype() {
                 📳 Simulate shake
               </button>
             )}
-            <span className="text-[12px] text-ink2">Sample data · prices, flights, hotels and past trips are simulated</span>
           </footer>
           {/* mobile extras */}
           {screen === "01" && needsPerm && (
