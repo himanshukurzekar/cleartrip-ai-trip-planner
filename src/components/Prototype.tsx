@@ -460,10 +460,12 @@ export default function Prototype() {
           </header>
           <div className="flex-1 min-h-0 grid grid-cols-[1fr_auto_1fr] gap-[clamp(16px,2vw,40px)] px-[clamp(16px,2.4vw,44px)] pb-[clamp(10px,1.6vh,22px)] max-[899px]:grid-cols-1 max-[899px]:px-0 max-[899px]:pb-0">
             {/* user */}
-            <section className="flex flex-col items-center justify-center gap-6 max-[899px]:hidden" aria-label="The user">
+            <section className="flex flex-col items-center justify-start gap-6 pt-[clamp(16px,9vh,110px)] max-[899px]:hidden" aria-label="The user">
               <h2 className="text-[clamp(22px,1.9vw,34px)] font-medium">User</h2>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/user.png" alt="Illustration of the traveller" className="w-[clamp(110px,8.5vw,168px)] h-auto" />
+              <div className="grid h-[clamp(120px,10vw,180px)] place-items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/img/user.png" alt="Illustration of the traveller" className="max-h-full w-[clamp(110px,8.5vw,168px)] h-auto" />
+              </div>
               <Speech who="user" text={c.user} color="#7b56b1" />
             </section>
             {/* phone */}
@@ -478,9 +480,11 @@ export default function Prototype() {
               </div>
             </section>
             {/* ai */}
-            <section className="flex flex-col items-center justify-center gap-6 max-[899px]:hidden" aria-label="The AI">
+            <section className="flex flex-col items-center justify-start gap-6 pt-[clamp(16px,9vh,110px)] max-[899px]:hidden" aria-label="The AI">
               <h2 className="text-[clamp(22px,1.9vw,34px)] font-medium">AI</h2>
-              <ShakeIcon />
+              <div className="grid h-[clamp(120px,10vw,180px)] place-items-center">
+                <ShakeIcon />
+              </div>
               <Speech who="ai" text={c.ai} color="#3a5fd9" />
             </section>
           </div>
